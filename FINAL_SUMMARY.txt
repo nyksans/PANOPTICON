@@ -99,7 +99,7 @@ GitHub push protection verified working
 ================================================================================
 
 SUPABASE:
-  ✅ URL: https://dxprwhsiktlxgvfoihvz.supabase.co
+  ✅ URL: Set via SUPABASE_URL env var (not committed)
   ✅ Anon Key: Configured (stored in backend/.env)
   ✅ Secret Key: Configured (stored in backend/.env)
   ✅ JWT Secret: Configured (stored in backend/.env)

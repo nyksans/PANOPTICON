@@ -203,7 +203,7 @@
 - SQLAlchemy (async)
 - PostgreSQL/SQLite
 - Python 3.11+
-- AI Models: YOLOv8, DeepSORT, StanfordNER
+- AI Models: YOLOv8, ByteTrack, FastReID
 - GPU: CUDA-capable (auto-detection)
 
 ### Environment Variables Required

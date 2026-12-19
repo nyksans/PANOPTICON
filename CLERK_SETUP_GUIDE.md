@@ -35,7 +35,8 @@ In Clerk Dashboard:
 
 Example keys (never use these in production):
 ```
-NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY=pk_test_Y2FyaW5nLWJhc3MtNjcuY2xlcmsuYWNjb3VudHMuZGV2JACLERK_SECRET_KEY=sk_test_vGOpLEZ6TypMQIzNsSzaVujbLtlo4abrZngRe8trTb
+NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY=pk_test_<your-publishable-key>
+CLERK_SECRET_KEY=sk_test_<your-secret-key>
 ```
 
 ---

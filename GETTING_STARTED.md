@@ -231,8 +231,9 @@ All settings persist to localStorage
 - SQLAlchemy (async)
 - PostgreSQL / SQLite
 - YOLOv8 (object detection)
-- DeepSORT (tracking)
-- Groq API (LLM)
+- ByteTrack (multi-object tracking)
+- FastReID (person re-identification)
+- Groq API (LLM copilot)
 
 ### Infrastructure
 - Port 8000: Backend API

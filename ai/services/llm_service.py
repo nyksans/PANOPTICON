@@ -1,6 +1,10 @@
 """
 PANOPTICON LLM Service
-Provides natural language forensic Q&A using Gemini / local LLM.
+Provides natural language forensic Q&A.
+
+Primary backend: Groq (via groq_ai_service.py).
+This module provides an optional Gemini Pro fallback when a GEMINI_API_KEY is set,
+and a mock response path for local development without any API key.
 """
 
 import logging
@@ -12,7 +16,11 @@ logger = logging.getLogger("panopticon.llm")
 
 class LLMService:
     """
-    Forensic intelligence Q&A using Gemini Pro (or local Qwen/Llama fallback).
+    Optional Gemini Pro fallback for forensic Q&A.
+
+    The main copilot path uses GroqAIService (groq_ai_service.py).
+    This class activates only when GEMINI_API_KEY is set; otherwise it
+    returns structured mock responses suitable for development and testing.
     """
 
     def __init__(self, api_key: Optional[str] = None):

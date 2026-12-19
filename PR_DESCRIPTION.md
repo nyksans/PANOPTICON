@@ -164,7 +164,7 @@ This session's accomplishments:
 ## Environment Configuration
 
 ### Credentials Secured
-- ✅ Supabase URL: https://dxprwhsiktlxgvfoihvz.supabase.co
+- ✅ Supabase URL: Set via NEXT_PUBLIC_SUPABASE_URL env var (not committed)
 - ✅ Supabase Anon Key: Configured (stored in backend/.env)
 - ✅ Supabase Secret Key: Configured (stored in backend/.env)
 - ✅ Supabase JWT Secret: Configured (stored in backend/.env)

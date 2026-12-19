@@ -340,7 +340,7 @@ PANOPTICON/
 ## Credentials & Configuration
 
 ### Supabase
-- Project URL: https://dxprwhsiktlxgvfoihvz.supabase.co
+- Project URL: Set via SUPABASE_URL env var (not committed)
 - Database: PostgreSQL with 8 core tables
 - Schema: Deployed and ready
 - RLS Policies: Configured

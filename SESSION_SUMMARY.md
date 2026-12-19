@@ -121,7 +121,7 @@ b53bd56 - docs: Add comprehensive project status report with implementation summ
 - [x] Deployment Summary
 
 ### Credentials Configured
-- [x] Supabase URL: https://dxprwhsiktlxgvfoihvz.supabase.co
+- [x] Supabase URL: Set via NEXT_PUBLIC_SUPABASE_URL env var (not committed)
 - [x] Supabase Anon Key: Configured (stored in backend/.env)
 - [x] Supabase Secret Key: Configured (stored in backend/.env)
 - [x] Supabase JWT Secret: Configured (stored in backend/.env)

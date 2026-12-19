@@ -14,7 +14,7 @@ from postgrest.exceptions import APIError
 logger = logging.getLogger("panopticon.services.supabase")
 
 # Initialize Supabase Client
-SUPABASE_URL = os.getenv("SUPABASE_URL", "https://dxprwhsiktlxgvfoihvz.supabase.co")
+SUPABASE_URL = os.getenv("SUPABASE_URL", "")
 SUPABASE_KEY = os.getenv("SUPABASE_ANON_KEY")
 
 if not SUPABASE_KEY:

@@ -20,11 +20,13 @@ class GroqAIService:
 
     BASE_URL = "https://api.groq.com/openai/v1"
     
-    # Models available
+    # Models available on Groq
+    # Note: llama-2-90b-vision was deprecated; use llava-v1.5-7b-4096-preview for vision tasks.
+    # Text/reasoning uses llama-3.1-8b-instant (fastest) or llama-3.3-70b-versatile (quality).
     MODELS = {
-        "vision": "llama-2-90b-vision",  # For image analysis
-        "text": "mixtral-8x7b-32768",     # For text analysis
-        "reasoning": "llama-3.1-405b",   # For complex reasoning
+        "vision": "llava-v1.5-7b-4096-preview",   # For image analysis
+        "text": "llama-3.1-8b-instant",            # For text analysis
+        "reasoning": "llama-3.3-70b-versatile",   # For complex reasoning
     }
 
     def __init__(self, api_key: Optional[str] = None):

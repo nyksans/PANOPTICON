@@ -7,11 +7,11 @@ This guide provides step-by-step instructions for integrating Supabase into the 
 
 ## 1. Supabase Project Credentials
 
-Your Supabase project is already created. Get your credentials from Supabase Dashboard:
+To obtain your Supabase credentials:
 
 ```
 1. Go to: https://app.supabase.com
-2. Select your project: dxprwhsiktlxgvfoihvz
+2. Select your project
 3. Navigate to Settings → API
 4. Copy the following:
    - Project URL
@@ -28,7 +28,7 @@ Your Supabase project is already created. Get your credentials from Supabase Das
 ### Step 1: Create Database Schema
 
 1. Go to [Supabase Dashboard](https://app.supabase.com)
-2. Login to your project: `dxprwhsiktlxgvfoihvz`
+2. Select your project
 3. Navigate to **SQL Editor** in the left sidebar
 4. Click **New Query**
 5. Copy the entire contents of `database/supabase_schema.sql`
@@ -44,7 +44,7 @@ Your Supabase project is already created. Get your credentials from Supabase Das
 # Located: frontend/.env.local
 # Get these values from your Supabase Dashboard → Settings → API
 
-NEXT_PUBLIC_SUPABASE_URL=https://dxprwhsiktlxgvfoihvz.supabase.co
+NEXT_PUBLIC_SUPABASE_URL=https://your-project-ref.supabase.co
 NEXT_PUBLIC_SUPABASE_ANON_KEY=your_anon_key_from_supabase_dashboard
 NEXT_PUBLIC_API_URL=http://localhost:8000/api
 NEXT_PUBLIC_AI_API_URL=http://localhost:8000/ai
@@ -56,7 +56,7 @@ NEXT_PUBLIC_AI_API_URL=http://localhost:8000/ai
 # Get these values from your Supabase Dashboard → Settings → API
 # NEVER commit these values to version control!
 
-SUPABASE_URL=https://dxprwhsiktlxgvfoihvz.supabase.co
+SUPABASE_URL=https://your-project-ref.supabase.co
 SUPABASE_ANON_KEY=your_anon_key_from_dashboard
 SUPABASE_SECRET_KEY=your_secret_key_from_dashboard
 SUPABASE_JWT_SECRET=your_jwt_secret_from_dashboard
@@ -159,13 +159,14 @@ pip install python-supabase
 |-------|---------|-----------|
 | users | User management | id, email, role, department |
 | cases | Investigation cases | id, title, status, priority |
-| evidence | Case evidence | id, case_id, type, url, analysis_results |
-| analysis_results | AI analysis results | id, evidence_id, detections, confidence |
-| detections | Individual detections | id, evidence_id, object_type, bbox |
-| face_detections | Face recognition results | id, evidence_id, face_embedding |
-| persons_of_interest | Persons database | id, name, embeddings |
-| reports | Case reports | id, case_id, content |
-| activity_logs | Audit trail | id, user_id, action, changes |
+| evidence | Case evidence | id, case_id, file_type, ai_results |
+| suspects | Tracked persons of interest | id, case_id, label, confidence_score |
+| timeline_events | Chronological events | id, case_id, timestamp, event_type |
+| processing_jobs | AI processing queue | id, evidence_id, status, progress |
+| reports | Generated reports | id, case_id, report_type, content |
+| audit_log | Audit trail | id, user_id, action, resource_type |
+
+> Schema source: `database/supabase_schema.sql`
 
 ### Security Features
 
