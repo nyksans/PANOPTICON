@@ -56,7 +56,7 @@ cp frontend/.env.example frontend/.env.local
 #   NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY, CLERK_SECRET_KEY
 ```
 
-See [ENVIRONMENT_CONFIGURATION.md](ENVIRONMENT_CONFIGURATION.md) for the full variable reference.
+See [ENVIRONMENT_CONFIGURATION.md](FULL_DOCUMENTATION/ENVIRONMENT_CONFIGURATION.md) for the full variable reference.
 
 ### 3. Run locally
 
@@ -175,7 +175,9 @@ PANOPTICON-GMAX/
 ├── database/
 │   └── supabase_schema.sql PostgreSQL schema (8 tables)
 │
-└── docker/                 Docker Compose stack
+├── docker/                 Docker Compose stack
+│
+└── FULL_DOCUMENTATION/     All 41 markdown guides and references
 ```
 
 ---
@@ -230,7 +232,7 @@ cp .env.example .env   # fill in production values
 docker compose up -d
 ```
 
-See [DEPLOYMENT_CHECKLIST.md](DEPLOYMENT_CHECKLIST.md) for a step-by-step production checklist.
+See [DEPLOYMENT_CHECKLIST.md](FULL_DOCUMENTATION/DEPLOYMENT_CHECKLIST.md) for a step-by-step production checklist.
 
 ---
 
@@ -238,15 +240,15 @@ See [DEPLOYMENT_CHECKLIST.md](DEPLOYMENT_CHECKLIST.md) for a step-by-step produc
 
 | Document | Purpose |
 |---|---|
-| [QUICK_START_GUIDE.md](QUICK_START_GUIDE.md) | 5-minute local setup |
-| [ENVIRONMENT_CONFIGURATION.md](ENVIRONMENT_CONFIGURATION.md) | All env vars explained |
-| [DEPLOYMENT_CHECKLIST.md](DEPLOYMENT_CHECKLIST.md) | Production deploy guide |
-| [GROQ_AI_INTEGRATION_GUIDE.md](GROQ_AI_INTEGRATION_GUIDE.md) | Groq LLM integration |
-| [CLERK_SETUP_GUIDE.md](CLERK_SETUP_GUIDE.md) | Clerk auth setup |
-| [SUPABASE_SETUP_GUIDE.md](SUPABASE_SETUP_GUIDE.md) | Supabase/DB setup |
-| [AI_INFERENCE_GUIDE.md](AI_INFERENCE_GUIDE.md) | Model pipeline details |
-| [AI_MODELS_DETAILED.md](AI_MODELS_DETAILED.md) | Model architectures |
-| [DOCKER_SETUP.md](DOCKER_SETUP.md) | Container setup |
+| [QUICK_START_GUIDE.md](FULL_DOCUMENTATION/QUICK_START_GUIDE.md) | 5-minute local setup |
+| [ENVIRONMENT_CONFIGURATION.md](FULL_DOCUMENTATION/ENVIRONMENT_CONFIGURATION.md) | All env vars explained |
+| [DEPLOYMENT_CHECKLIST.md](FULL_DOCUMENTATION/DEPLOYMENT_CHECKLIST.md) | Production deploy guide |
+| [GROQ_AI_INTEGRATION_GUIDE.md](FULL_DOCUMENTATION/GROQ_AI_INTEGRATION_GUIDE.md) | Groq LLM integration |
+| [CLERK_SETUP_GUIDE.md](FULL_DOCUMENTATION/CLERK_SETUP_GUIDE.md) | Clerk auth setup |
+| [SUPABASE_SETUP_GUIDE.md](FULL_DOCUMENTATION/SUPABASE_SETUP_GUIDE.md) | Supabase/DB setup |
+| [AI_INFERENCE_GUIDE.md](FULL_DOCUMENTATION/AI_INFERENCE_GUIDE.md) | Model pipeline details |
+| [AI_MODELS_DETAILED.md](FULL_DOCUMENTATION/AI_MODELS_DETAILED.md) | Model architectures |
+| [DOCKER_SETUP.md](FULL_DOCUMENTATION/DOCKER_SETUP.md) | Container setup |
 
 ---
 
