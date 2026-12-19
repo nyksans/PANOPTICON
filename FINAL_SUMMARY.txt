@@ -1,142 +1,126 @@
-# Complete Change Log — Repository Updates
+# PANOPTICON — Repository Remediation & Change Log
 
-## 1. Database Schema Correction (9 vs. 8 Tables)
+This change log documents the completed Phase 1 ("Single Source of Truth" and credential hygiene) remediation across the repository, directly resolving the structural contradictions and security findings identified in the PANOPTICON technical audit.
 
-**File:** `SUPABASE_SETUP_GUIDE.md`
+---
 
-Removed outdated database table references that did not exist in `supabase_schema.sql`.
+## 1. Database Schema Reconciliation (8-Table Standard)
 
-Removed:
+**File Updated:** `SUPABASE_SETUP_GUIDE.md`
+
+Removed five outdated table references that did not exist in the authoritative `supabase_schema.sql` definition:
 - `analysis_results`
 - `detections`
 - `face_detections`
 - `persons_of_interest`
 - `activity_logs`
 
-Updated documentation to reflect the correct 8 database tables:
+Standardized documentation on the canonical **8-table schema**:
 
 | Table | Purpose |
-|---|---|
-| users | Investigators and analysts |
-| cases | Investigation cases |
-| evidence | Uploaded files and AI results |
-| suspects | Tracked persons of interest |
-| timeline_events | Chronological events |
-| processing_jobs | AI processing queue |
-| reports | Generated reports |
-| audit_log | Full audit trail |
+| :--- | :--- |
+| `users` | Investigators and analysts |
+| `cases` | Investigation cases |
+| `evidence` | Uploaded files and derived AI results |
+| `suspects` | Tracked persons of interest |
+| `timeline_events` | Chronological events |
+| `processing_jobs` | Asynchronous AI processing queue |
+| `reports` | Generated investigation reports |
+| `audit_log` | Full append-only audit trail |
 
-## 2. AI Tracking Architecture Corrections
+---
 
-Updated outdated AI model references to match the actual implementation.
+## 2. AI Tracking & Re-ID Architecture Corrections
 
-**PRODUCTION_STATUS.md**
-- Before: YOLOv8, DeepSORT, StanfordNER
-- After: YOLOv8, ByteTrack, FastReID
+Aligned all operational guides with the actual pipeline implementation.
 
-**GETTING_STARTED.md**
-- Replaced DeepSORT with ByteTrack for multi-object tracking.
-- Added FastReID for person re-identification.
+- **`PRODUCTION_STATUS.md`**
+  - *Before:* YOLOv8, DeepSORT, StanfordNER
+  - *After:* YOLOv8, ByteTrack, FastReID
+- **`GETTING_STARTED.md`**
+  - Replaced `DeepSORT` references with `ByteTrack` for multi-object tracking.
+  - Added `FastReID` for cross-camera person re-identification.
 
-## 3. Groq Model Updates and Gemini Architecture
+---
 
-**File:** `groq_ai_service.py`
+## 3. Groq Model Updates & LLM Fallback Architecture
 
-Replaced deprecated or unavailable Groq model references:
+**File Updated:** `groq_ai_service.py`
 
-| Component | Updated Model |
-|---|---|
+Replaced deprecated/unavailable Groq model identifiers with active equivalents:
+
+| Component | Updated Model ID |
+| :--- | :--- |
 | Vision | `llava-v1.5-7b-4096-preview` |
 | Text | `llama-3.1-8b-instant` |
 | Reasoning | `llama-3.3-70b-versatile` |
 
-**File:** `llm_service.py`
+**File Updated:** `llm_service.py`
 
-Updated the module documentation to clarify the LLM architecture:
-- Primary AI backend: Groq (`groq_ai_service.py`).
-- Optional fallback: Gemini Pro when `GEMINI_API_KEY` is configured.
-- Local development: Structured mock responses when no Gemini key is available.
+Clarified the three-tier LLM/VLM routing architecture in module documentation:
+1. **Primary Backend:** Groq (`groq_ai_service.py`)
+2. **Optional Fallback:** Gemini Pro (when `GEMINI_API_KEY` is configured)
+3. **Local Development:** Structured mock responses (when no API key is present)
 
-## 4. Security Fixes – Credential and URL Removal
+---
 
-Removed hardcoded Supabase credentials, project URLs, and exposed Clerk keys.
+## 4. Security Hardening — Credential & Identifier Removal
 
-**seed.js**
-- Removed the hardcoded Supabase project URL.
-- Removed the exposed JWT anon token.
-- Switched to environment variables.
-- Added fail-fast validation when required variables are missing.
+Eliminated hardcoded project URLs, JWT anon tokens, and example keys across source code and documentation.
 
-**supabase.ts**
-- Removed the hardcoded Supabase URL fallback.
-- Added missing-environment-variable validation.
+| File | Remediation Applied |
+| :--- | :--- |
+| `seed.js` | Removed hardcoded Supabase project URL and exposed JWT anon token; switched to environment variables with fail-fast validation. |
+| `supabase.ts` | Removed hardcoded Supabase URL fallback; added missing environment-variable validation. |
+| `supabase_service.py` | Removed hardcoded Supabase project URL; relies strictly on environment variables. |
+| `CLERK_SETUP_GUIDE.md` | Removed exposed Clerk publishable/secret test keys; replaced with safe placeholders. |
 
-**supabase_service.py**
-- Removed the hardcoded Supabase project URL.
-- Configuration now relies on environment variables.
+**Supabase Project ID Sanitization**
 
-**CLERK_SETUP_GUIDE.md**
-- Removed exposed Clerk publishable and secret keys.
-- Replaced them with safe placeholders.
-
-### Supabase Project ID Removal
-
-Removed the actual project ID from five documentation files:
-
+Removed concrete project IDs and replaced them with environment-variable placeholders across five files:
 - `SUPABASE_SETUP_GUIDE.md`
 - `SESSION_SUMMARY.md`
 - `PR_DESCRIPTION.md`
 - `PROJECT_STATUS.md`
 - `FINAL_SUMMARY.txt`
 
-Replaced hardcoded references with safe placeholders and environment-variable instructions.
+---
 
 ## 5. Documentation Reorganization
 
-Created a new directory at the repository root:
+Created a centralized `FULL_DOCUMENTATION/` directory at the repository root and migrated **41 Markdown files** using Git rename operations (preserving full commit history).
 
-`FULL_DOCUMENTATION/`
+**Categories Migrated:**
+- AI implementation and inference guides
+- Model and dataset documentation
+- Deployment and Docker guides
+- Supabase and Clerk setup guides
+- Groq AI integration documentation
+- Project status and implementation summaries
+- Theming and feature references
+- Quick-start and troubleshooting guides
 
-Moved all 41 Markdown documentation files into this directory using Git rename operations, preserving file history.
+**Root `README.md` Updates:**
+- Retained `README.md` at the repository root as the primary entry point.
+- Updated internal documentation links to target `FULL_DOCUMENTATION/`.
+- Updated the repository structure diagram to reflect the new layout.
 
-The documentation includes:
-- AI implementation and inference guides.
-- Model and dataset documentation.
-- Deployment and Docker guides.
-- Supabase and Clerk setup guides.
-- Groq AI integration documentation.
-- Project status and implementation summaries.
-- Theming and feature references.
-- Quick-start and troubleshooting guides.
+---
 
-**README.md remains at the repository root.**
+## 6. Summary of Repository Changes
 
-### README Updates
+| Category | Changes Completed |
+| :--- | :--- |
+| Database | Reconciled documentation to the canonical 8-table schema |
+| AI Architecture | Standardized on ByteTrack and FastReID |
+| Groq Integration | Updated to active model identifiers |
+| Gemini Integration | Documented optional fallback and mock-dev hierarchy |
+| Security | Removed hardcoded credentials, URLs, and fallback secrets |
+| Documentation | Sanitized exposed project identifiers across 5 files |
+| Repository Structure | Relocated 41 Markdown files into `FULL_DOCUMENTATION/` |
+| README | Updated internal links and directory structure diagram |
 
-- Updated internal documentation links to point to `FULL_DOCUMENTATION/`.
-- Updated the repository structure diagram.
-- Added `FULL_DOCUMENTATION/` alongside the existing project directories.
-- Maintained the root README as the primary project entry point.
+**Aggregate Diff Stats:**
+- **2 commits** | **56 files changed** | **41 Markdown files reorganized** (Git rename history preserved) | Root `README.md` retained.
 
-## 6. Final Change Summary
-
-| Category | Changes |
-|---|---|
-| Database | Corrected 8-table schema documentation |
-| AI Architecture | Updated ByteTrack and FastReID references |
-| Groq Integration | Replaced outdated model identifiers |
-| Gemini Integration | Clarified optional fallback architecture |
-| Security | Removed hardcoded credentials and URLs |
-| Documentation | Removed exposed project identifiers |
-| Repository Structure | Moved 41 Markdown files |
-| README | Updated documentation links and structure |
-
-### Overall Repository Changes
-
-- 2 commits.
-- 56 files changed across the repository.
-- 41 Markdown files reorganized.
-- Root README retained.
-- Git rename history preserved.
-
-**Final Outcome:** Improved repository security, corrected AI and database documentation, standardized model references, and established a cleaner, more maintainable documentation structure.
+> **Outcome:** Resolves the Phase 1 documentation drift and credential-hygiene findings identified in the PANOPTICON paper audit, establishing a clean baseline for reproducible benchmarking (Phase 2).
