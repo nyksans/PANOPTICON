@@ -1,4 +1,4 @@
-✅ PANOPTICON DEV SERVER LIVE
+PANOPTICON DEV SERVER LIVE
 
 URL: http://localhost:3000
 
@@ -7,9 +7,9 @@ LOGIN:
   Password: demo1234
 
 FEATURES READY:
-  ✨ 4 Professional Themes (Dark, Light, Serious 🚨, High Contrast)
-  🔍 Real Media Search (Pexels + Pixabay)
-  🎬 Advanced 3D Visualization (Humanoid markers)
-  ♿ Full Accessibility (WCAG AAA)
+   4 Professional Themes (Dark, Light, Serious , High Contrast)
+   Real Media Search (Pexels + Pixabay)
+   Advanced 3D Visualization (Humanoid markers)
+   Full Accessibility (WCAG AAA)
   
 READY TO USE!
